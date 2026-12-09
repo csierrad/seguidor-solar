@@ -1,0 +1,88 @@
+menu "Seguidor solar - Sensores (ADC1)"
+
+    comment "Canal ADC1 de cada sensor. En el ESP32-S3, canal N = GPIO N+1 (se evita GPIO3, pin de arranque)"
+
+    config LDR_SI_ADC_CHANNEL
+        int "LDR superior izquierda: canal ADC1"
+        range 0 9
+        default 0
+
+    config LDR_SD_ADC_CHANNEL
+        int "LDR superior derecha: canal ADC1"
+        range 0 9
+        default 1
+
+    config LDR_II_ADC_CHANNEL
+        int "LDR inferior izquierda: canal ADC1"
+        range 0 9
+        default 3
+
+    config LDR_ID_ADC_CHANNEL
+        int "LDR inferior derecha: canal ADC1"
+        range 0 9
+        default 4
+
+    config PANEL_MOVIL_ADC_CHANNEL
+        int "Panel móvil: canal ADC1"
+        range 0 9
+        default 5
+
+    config PANEL_FIJO_ADC_CHANNEL
+        int "Panel fijo: canal ADC1"
+        range 0 9
+        default 6
+
+endmenu
+
+menu "Seguidor solar - Medida de paneles"
+
+    config PANEL_DIV_R_TOP_OHM
+        int "Divisor: resistencia superior (ohm)"
+        default 33000
+
+    config PANEL_DIV_R_BOTTOM_OHM
+        int "Divisor: resistencia inferior, a GND (ohm)"
+        default 10000
+
+    config PANEL_LOAD_R_OHM
+        int "Resistencia de carga de cada panel (ohm)"
+        default 100
+        help
+            Misma resistencia en los dos paneles. Se usa para calcular P = V^2 / R.
+
+endmenu
+
+menu "Seguidor solar - Muestreo de sensores"
+
+    config SENSORS_SAMPLE_PERIOD_MS
+        int "Periodo de muestreo (ms)"
+        range 20 2000
+        default 100
+
+    config SENSORS_OVERSAMPLING
+        int "Lecturas del ADC promediadas por muestra"
+        range 1 64
+        default 8
+        help
+            Cada muestra es la media de N lecturas seguidas del mismo canal
+            (reduce el ruido del ADC y del PWM de los servos).
+
+    config SENSORS_FILTER_WINDOW
+        int "Ventana de la media móvil (muestras)"
+        range 1 64
+        default 10
+        help
+            Con 100 ms de periodo y 10 muestras, la media cubre 1 s.
+
+    config SENSORS_MIN_P_FIJO_UW
+        int "Potencia mínima del panel fijo para calcular la ganancia (uW)"
+        default 500
+        help
+            Por debajo de este valor (noche, panel tapado) la ganancia se da como 0
+            para no dividir entre casi cero.
+
+    config SENSORS_LOG_PERIOD_MS
+        int "Periodo de log de sensores por consola (ms, 0 = sin log)"
+        default 2000
+
+endmenu

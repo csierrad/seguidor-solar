@@ -1,0 +1,50 @@
+menu "ThingsBoard"
+
+    config THINGSBOARD_SERVER
+        string "Servidor de ThingsBoard (IP o hostname)"
+        default "eu.thingsboard.cloud"
+
+    config THINGSBOARD_ACCESS_TOKEN
+        string "Access token del dispositivo"
+        default ""
+        help
+            Token del dispositivo en ThingsBoard. Se guarda solo en sdkconfig (local).
+
+    config TB_DEFAULT_SEND_PERIOD_S
+        int "Periodo de envío de telemetría por defecto (s)"
+        range 1 60
+        default 5
+        help
+            Se puede cambiar en caliente con el atributo compartido "periodo_envio_s".
+
+endmenu
+
+menu "OTA y SNTP"
+
+    config FIRMWARE_TITLE
+        string "Título del firmware (paquete OTA en ThingsBoard)"
+        default "seguidor_solar"
+
+    config FIRMWARE_VERSION
+        string "Versión del firmware actual"
+        default "0.1.0"
+
+    config OTA_SCHEDULE_HOUR
+        int "Hora de la comprobación OTA diaria (0-23)"
+        range 0 23
+        default 3
+
+    config OTA_SCHEDULE_MINUTE
+        int "Minuto de la comprobación OTA diaria (0-59)"
+        range 0 59
+        default 0
+
+    config NTP_SERVER
+        string "Servidor NTP"
+        default "pool.ntp.org"
+
+    config TIMEZONE_SPEC
+        string "Zona horaria (formato POSIX)"
+        default "CET-1CEST,M3.5.0,M10.5.0/3"
+
+endmenu

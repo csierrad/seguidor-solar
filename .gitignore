@@ -1,0 +1,5 @@
+build/
+managed_components/
+sdkconfig.old
+# sdkconfig contiene el token de ThingsBoard y la contraseña del Wi-Fi
+sdkconfig

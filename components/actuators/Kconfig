@@ -1,0 +1,81 @@
+menu "Seguidor solar - Servos"
+
+    config SERVO_AZ_GPIO
+        int "GPIO del servo de azimut (base)"
+        default 15
+
+    config SERVO_EL_GPIO
+        int "GPIO del servo de elevación (soporte)"
+        default 16
+
+    config SERVO_MIN_PULSE_US
+        int "Ancho de pulso para 0 grados (us)"
+        default 500
+
+    config SERVO_MAX_PULSE_US
+        int "Ancho de pulso para 180 grados (us)"
+        default 2500
+
+    config SERVO_AZ_MIN_DEG
+        int "Azimut: ángulo mínimo"
+        range 0 180
+        default 0
+
+    config SERVO_AZ_MAX_DEG
+        int "Azimut: ángulo máximo"
+        range 0 180
+        default 180
+
+    config SERVO_EL_MIN_DEG
+        int "Elevación: ángulo mínimo"
+        range 0 180
+        default 0
+
+    config SERVO_EL_MAX_DEG
+        int "Elevación: ángulo máximo"
+        range 0 180
+        default 90
+
+    config SERVO_AZ_INVERT
+        bool "Invertir sentido del azimut"
+        default n
+
+    config SERVO_EL_INVERT
+        bool "Invertir sentido de la elevación"
+        default n
+
+
+    config SERVO_SPEED_DEG_S
+        int "Velocidad máxima de giro (grados/s)"
+        range 5 300
+        default 60
+        help
+            El driver acerca el ángulo actual al objetivo poco a poco para que el
+            panel no dé tirones ni pida picos de corriente.
+
+    config SERVO_STAGGER_AXES
+        bool "Mover los ejes de uno en uno (primero azimut, luego elevación)"
+        default y
+        help
+            Evita que los dos servos arranquen a la vez y bajen la tensión de la fuente.
+
+    config SERVO_RELEASE_WHEN_IDLE
+        bool "Cortar el pulso cuando el servo está quieto"
+        default y
+        help
+            Ahorra energía, evita el zumbido del SG90 y permite el light sleep.
+            Desactívalo si el peso del panel hace que la elevación se caiga.
+
+    config SERVO_RELEASE_DELAY_MS
+        int "Tiempo quieto antes de cortar el pulso (ms)"
+        depends on SERVO_RELEASE_WHEN_IDLE
+        default 800
+
+    config SERVO_SELFTEST_ON_BOOT
+        bool "Barrido de prueba de los dos ejes al arrancar"
+        default n
+        help
+            Recorre cada eje de su mínimo a su máximo y vuelve al centro. Útil para
+            comprobar el conexionado y los límites (fase 3).
+
+endmenu

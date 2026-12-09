@@ -1,0 +1,72 @@
+menu "Seguidor solar - Seguimiento"
+
+    config TRACKER_PERIOD_MS
+        int "Periodo del lazo de seguimiento (ms)"
+        default 250
+
+    config TRACKER_DEADBAND_MV
+        int "Zona muerta (diferencia entre lados, mV)"
+        default 80
+        help
+            Valor inicial; se puede cambiar con el atributo compartido "zona_muerta".
+
+    config TRACKER_MAX_STEP_DEG
+        int "Paso máximo por ciclo (grados)"
+        range 1 20
+        default 3
+
+    config TRACKER_NIGHT_THRESHOLD_MV
+        int "Umbral de noche: media de las 4 LDR por debajo de (mV)"
+        default 200
+
+    config TRACKER_NIGHT_DELAY_S
+        int "Tiempo por debajo del umbral antes de aparcar (s)"
+        default 300
+
+    config TRACKER_PARK_AZ_DEG
+        int "Posición de aparcado: azimut (este)"
+        range 0 180
+        default 0
+
+    config TRACKER_PARK_EL_DEG
+        int "Posición de aparcado: elevación"
+        range 0 180
+        default 10
+
+    config TRACKER_GAIN_DEG_PER_V
+        int "Ganancia: grados de giro por cada voltio de diferencia"
+        range 1 100
+        default 10
+        help
+            Paso = diferencia (V) x ganancia, limitado a "Paso máximo por ciclo".
+            Con 10 y 0,2 V de diferencia el panel gira 2 grados.
+
+    config TRACKER_SETTLE_MS
+        int "Espera tras mover el panel antes de volver a medir (ms)"
+        default 1200
+        help
+            Debe ser mayor que la ventana del filtro de los sensores (1 s por defecto)
+            para no decidir con lecturas tomadas durante el movimiento.
+
+    config TRACKER_AZ_REVERSE
+        bool "Invertir el sentido de corrección del azimut"
+        default n
+        help
+            Actívalo si, al iluminar con una linterna, el panel se aleja de la luz
+            en el eje izquierda/derecha.
+
+    config TRACKER_EL_REVERSE
+        bool "Invertir el sentido de corrección de la elevación"
+        default n
+        help
+            Igual que el anterior, para el eje arriba/abajo.
+
+    config TRACKER_WAKE_DELAY_S
+        int "Tiempo con luz antes de salir del aparcado nocturno (s)"
+        default 60
+
+    config TRACKER_LOG_PERIOD_MS
+        int "Periodo de log del seguimiento por consola (ms, 0 = sin log)"
+        default 2000
+
+endmenu

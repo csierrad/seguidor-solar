@@ -1,0 +1,17 @@
+menu "Seguidor solar - Pantalla OLED"
+
+    config USE_OLED
+        bool "Usar pantalla OLED SSD1306 (I2C)"
+        default n
+
+    config OLED_SDA_GPIO
+        int "GPIO SDA"
+        depends on USE_OLED
+        default 8
+
+    config OLED_SCL_GPIO
+        int "GPIO SCL"
+        depends on USE_OLED
+        default 9
+
+endmenu
