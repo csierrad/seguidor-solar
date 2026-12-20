@@ -1,7 +1,7 @@
 # Seguidor Solar (Nombre provisional)
 **Sistemas Basados en Computador (SBC) · Grado en Ingeniería de Computadores**  
 ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
-## 1. Grupo: SBC25M02
+## 1. Grupo: SBC26T08
 **Espacio de trabajo:** [SharePoint SBC26T08](https://upm365.sharepoint.com/sites/SBC26T08)
 |Miembro|Nombre y apellidos  |
 |--|--|
