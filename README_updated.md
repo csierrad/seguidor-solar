@@ -33,6 +33,7 @@ Poner una pequeña descripción que resuma el diagrama
 ## 6. Diseño electrónico y conexiones
 ### 6.1. Circuito esquemático
 Usar Cirkit Designer IDE para hacer el diagrama y explicarlo
+[TODO: Poner foto diagrama]
 ### 6.2. Pinout de conexiones
 ## 7. Casos de uso y vídeos demostrativos
 [link del video en sharepoint]
@@ -69,7 +70,9 @@ Usar Cirkit Designer IDE para hacer el diagrama y explicarlo
 | 1             |                            |           |
 | 1             |                            |           |
 ### 8.1. Punto de acceso y configuración
+[TODO: poner captura]
 ### 8.2. Plataforma IoT: paneles y reglas
+[TODO: poner captura thingsboard]
 ### 8.3. Telegram
 ### 8.4. Actualización remota del firmware (OTA)
 ### 8.5. Política de ahorro energéticos
