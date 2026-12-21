@@ -13,9 +13,19 @@ ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 Desarrollar un seguidor solar económico que oriente automáticamente un panel solar hacia el sol y permita cuantificar la ganancia obtenida frente a un panel fijo. El dispositivo, puede vigilarse y controlarse a distancia desde internet, avisando a un dispositivo móvil si ocurre un problema.
 ## 3. Prototipo final
 <img width="1536" height="2048" alt="image" src="https://github.com/user-attachments/assets/14e12a5e-36c2-4ec9-b390-0f85d0ac9216" />
+
 ## 4. Lista de componentes (Bill of Materials, BOM)
 
 El circuito combina seis entradas analógicas (cuatro LDR y dos paneles solares con divisor de tensión) y dos servos, alimentados a 3,3 V las LDR y a 5 V los servos según el dibujo. Todos los elementos comparten GND, y cada servo tiene su propia línea de señal (GPIO 15 y GPIO 16).
+
+| Componente/modelo | Fabricante | Ref. fabricante | Cantidad | Función | Proveedor |
+|-------------------|------------|-----------------|----------|---------|-----------|
+| Sensor LDR (fotorresistencia TO-18, 50 mW) | Luna Optoelectronics | NSL-19M51 | 4 | Sensores de luz en 4 cuadrantes (SI, SD, II, ID) en ADC1 (GPIO 1, 2, 4 y 5) | [RS Online (914-6710)](https://es.rs-online.com/web/p/circuitos-integrados-de-sensores-de-luz-y-de-color/9146710) |
+| Resistencia axial 10 kΩ, 0,25 W, 1 % | Vishay | RLR07C1002FSB14 | 5 | 4 para los divisores de las LDR y 1 para la rama baja del divisor del panel | [RS Online (830-7466)](https://es.rs-online.com/web/p/resistencias-de-montaje-en-orificio-pasante/8307466) |
+| Resistencia axial 33 kΩ, 0,25 W, 5 % | RS PRO | 739-7572 | 1 | Rama alta (R_top) del divisor de tensión del panel solar | [RS Online (739-7572)](https://es.rs-online.com/web/p/resistencias-de-montaje-en-orificio-pasante/7397572) |
+| Resistencia axial 100 Ω, 0,5 W, 5 % | RS PRO | 738-2661 | 1 | Resistencia de carga (R_carga) en paralelo con el panel solar | [RS Online (738-2661)](https://es.rs-online.com/web/p/resistencias-de-montaje-en-orificio-pasante/7382661) |
+| Panel solar policristalino 6 V, 1,5 W | RS PRO | 186-0599 | 1 | Panel solar móvil (sobre los ejes) medido en ADC1 (GPIO 6) | [RS Online (186-0599)](https://es.rs-online.com/web/p/paneles-solares/1860599) |
+| Mini servo 180° SG90 | Kitronik | 215-3180 | 2 | Actuadores de azimut (GPIO 15, 0–180°) y elevación (GPIO 16, 0–90°) | [RS Online (215-3180)](https://es.rs-online.com/web/p/componentes-de-movimiento-para-robots-educativos/2153180) |
 
 ## 5. Arquitectura del sistema (SysML)
 
@@ -26,6 +36,7 @@ El circuito combina seis entradas analógicas (cuatro LDR y dos paneles solares 
 ### 5.3. Arquitectura lógica del firmware
 
 Poner una pequeña descripción que resuma el diagrama
+
 ### 5.4. Parámetros técnicos del firmware
 
 ## 6. Diseño electrónico y conexiones
