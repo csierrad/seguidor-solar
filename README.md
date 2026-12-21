@@ -1,4 +1,4 @@
-# Seguidor Solar
+# Seguidor Solar de dos ejes con ESP32
 **Sistemas Basados en Computador (SBC) · Grado en Ingeniería de Computadores**  
 ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 ## 1. Grupo: SBC26T08
