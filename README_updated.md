@@ -175,7 +175,15 @@ El ESP32-S3 usa la gestión de energía de ESP-IDF con escalado dinámico de fre
 
 ### 10.1. Coste en materiales
 
-
+| Componente | Cantidad | Origen | Coste unitario real (€) | Importe pagado (€) |
+| :--- | :---: | :--- | ---: | ---: |
+| Sensor LDR (Luna Optoelectronics `NSL-19M51`) | 4 | Inventario SBC | 1,19 € | 0 € |
+| Resistencia axial 10 kΩ, 0,25 W, 1 % (Vishay `RLR07C1002FSB14`) | 5 | Inventario SBC | 1,70 € | 0 € |
+| Resistencia axial 33 kΩ, 0,25 W, 5 % (RS PRO `739-7572`) | 1 | Inventario SBC | 0,01 € | 0 € |
+| Resistencia axial 100 Ω, 0,5 W, 5 % (RS PRO `738-2661`) | 1 | Inventario SBC | 0,03 € | 0 € |
+| Panel solar policristalino 6 V, 1,5 W (RS PRO `186-0599`) | 1 | Inventario SBC | 17,65 € (sin IVA) | 0 € |
+| Mini servo 180° SG90 (Kitronik `215-3180`) | 2 | Inventario SBC | 4,85 € | 0 € |
+| **Total** | **14** | | **40,65 €** | **0 €** |
 
 ### 10.2. Horas de trabajo reales (horas-persona)
 
