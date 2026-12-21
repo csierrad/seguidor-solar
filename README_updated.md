@@ -33,18 +33,39 @@ El circuito combina seis entradas analógicas (cuatro LDR y dos paneles solares 
 
 <img width="1273" height="673" alt="nsdckjcsdknjdcs" src="https://github.com/user-attachments/assets/31ebceae-91dd-4923-8732-b987c49844fe" />
 
+Descomposición del sistema en el dispositivo seguidor (ESP32-S3, sensores, servos, alimentación y firmware) y la plataforma ThingsBoard, comunicados por MQTT.
 
 ### 5.2. Diagrama de bloques internos (IBD)
 
 <img width="1297" height="579" alt="hudsfkjlnsdhkjlfcds" src="https://github.com/user-attachments/assets/9f432b75-9299-41da-aec9-2b21c21d455c" />
 
+Interfaces y flujos del sistema: sensores (LDR y paneles solares) y servos conectados al ESP32-S3 por ADC1 y PWM LEDC, y comunicación con ThingsBoard (MQTT/HTTP), el servidor NTP (SNTP) y el usuario (SoftAP para la configuración Wi-Fi).
+
 ### 5.3. Arquitectura lógica del firmware
 
+<img width="1310" height="584" alt="fdgdffd" src="https://github.com/user-attachments/assets/1d72aacf-c073-41f0-8b0b-cbf49d6570e4" />
 
+
+Vista lógica del firmware: main.c arranca el sistema y reparte el trabajo entre conectividad, seguimiento solar y nube. Los sensores dejan sus medidas en un estado compartido protegido con mutex, y el tracker las lee de ahí para mover los servos.
 
 ### 5.4. Parámetros técnicos del firmware
 
-
+| Parámetro | Valor configurado | Referencia |
+| :--- | :--- | :--- |
+| ESP-IDF | `6.1.1` (`esp32s3`) | `sdkconfig.defaults` / `README.md` |
+| Título y versión del firmware | `seguidor_solar` v`0.1.0` | `menuconfig` / `ota_manager.c` |
+| Dependencias externas | `espressif/mqtt` y `espressif/cjson` | `components/cloud/idf_component.yml` |
+| Frecuencia de CPU y ahorro energético | DFS `40`–`160` MHz + Light Sleep (`tickless idle`) | `sdkconfig.defaults` / `main.c` |
+| Periodo de muestreo de sensores (ADC1) | `100 ms` (con sobremuestreo y media móvil) | `sensors.c` / `menuconfig` |
+| Divisor de tensión y carga del panel | `33 kΩ` / `10 kΩ` (factor ×`4,3`), carga `100 Ω` | `sensors.c` / `README.md` |
+| Control PWM de servos (LEDC) | `50 Hz`, resolución `14 bits` (reloj `XTAL`) | `servo.c` |
+| Velocidad y límites de los servos | `60 °/s`; Azimut `0–180°`, Elevación `0–90°` | `servo.c` / `README.md` |
+| Periodo y zona muerta del seguimiento | `250 ms`, zona muerta `80 mV` (histéresis 50 %), paso `0,5°`–`3°` | `tracker.c` / `README.md` |
+| Umbral y retardo de aparcado nocturno | `< 200 mV` durante `5 min` (vuelta tras `60 s` de luz) | `tracker.c` / `README.md` |
+| Periodo de envío de telemetría MQTT | `1–60 s` (configurable por atributo `periodo_envio_s`) | `thingsboard_client.c` |
+| Sincronización horaria y chequeo OTA | `pool.ntp.org` (`CET-1CEST`), diario a las `03:00` | `sntp_service.c` |
+| Búfer de escritura OTA | `4096 bytes` (con validación *anti-rollback*) | `ota_manager.c` / `sdkconfig.defaults` |
+| Flash y particiones | `4 MB` (`storage` SPIFFS + `ota_0`/`ota_1`) | `sdkconfig.defaults` / `partitions.csv` |
 
 ## 6. Diseño electrónico y conexiones
 
@@ -109,6 +130,9 @@ El circuito combina seis entradas analógicas (cuatro LDR y dos paneles solares 
 ### 8.2. Plataforma IoT: paneles y reglas
 [TODO: poner captura thingsboard]
 ### 8.3. Telegram
+
+
+
 ### 8.4. Actualización remota del firmware (OTA)
 ### 8.5. Política de ahorro energéticos
 ## 9. Limitaciones y aspectos de mejora
