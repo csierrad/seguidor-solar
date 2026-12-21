@@ -3,7 +3,7 @@
  *
  * Cliente MQTT de ThingsBoard del seguidor solar.
  *  - Telemetría periódica con el estado completo (system_state).
- *  - Atributos compartidos: periodo_envio_s, zona_muerta, paso_max, fw_title, fw_version.
+ *  - Atributos compartidos: periodo_envio_s, margen_pct, paso_max, fw_title, fw_version.
  *  - RPC con un dispatcher por nombre de método.
  *
  * Basado en el cliente de la entrega6 (OTA, atributos y ahorro de energía del Wi-Fi).
@@ -158,7 +158,7 @@ void thingsboard_request_firmware_info(void)
         ESP_LOGW(TAG, "No se pueden solicitar atributos: MQTT desconectado");
         return;
     }
-    const char *req = "{\"sharedKeys\":\"fw_title,fw_version,periodo_envio_s,zona_muerta,paso_max\"}";
+    const char *req = "{\"sharedKeys\":\"fw_title,fw_version,periodo_envio_s,margen_pct,paso_max\"}";
     esp_mqtt_client_publish(mqtt_client, TOPIC_ATTR_REQUEST, req, 0, 1, 0);
     ESP_LOGI(TAG, "Solicitud de atributos compartidos enviada");
 }
@@ -467,13 +467,16 @@ static void handle_attributes_data(const char *data, int data_len)
     }
 
     /* 2. Parámetros del seguimiento */
-    cJSON *zona = cJSON_GetObjectItem(c, "zona_muerta");
+    cJSON *margen = cJSON_GetObjectItem(c, "margen_pct");
     cJSON *paso = cJSON_GetObjectItem(c, "paso_max");
-    if (cJSON_IsNumber(zona) || cJSON_IsNumber(paso)) {
-        int z = cJSON_IsNumber(zona) ? zona->valueint : -1;
+    if (cJSON_IsNumber(margen) || cJSON_IsNumber(paso)) {
+        int m = cJSON_IsNumber(margen) ? margen->valueint : -1;
         int s = cJSON_IsNumber(paso) ? paso->valueint : -1;
-        system_state_set_tracker_params(z, s);
-        ESP_LOGI(TAG, "Parámetros de seguimiento actualizados (zona_muerta=%d, paso_max=%d)", z, s);
+        if (cJSON_IsNumber(margen) && (m < 1 || m > 50)) {
+            ESP_LOGW(TAG, "margen_pct fuera de rango (1-50): %d", m);
+        }
+        system_state_set_tracker_params(m, s);
+        ESP_LOGI(TAG, "Parámetros de seguimiento actualizados (margen_pct=%d, paso_max=%d)", m, s);
     }
 
     /* 3. Firmware OTA */

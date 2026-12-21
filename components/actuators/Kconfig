@@ -53,6 +53,21 @@ menu "Seguidor solar - Servos"
             El driver acerca el ángulo actual al objetivo poco a poco para que el
             panel no dé tirones ni pida picos de corriente.
 
+    config SERVO_START_SPEED_DEG_S
+        int "Velocidad al ir a la posición de aparcado tras el arranque (grados/s)"
+        range 2 300
+        default 10
+        help
+            Solo el primer movimiento, desde la última posición guardada hasta la
+            de aparcado. Después se usa la velocidad máxima de giro.
+
+    config SERVO_USE_NVS_CAL
+        bool "Usar los límites calibrados con software_calibracion_movil (si hay)"
+        default y
+        help
+            Si en la flash hay una calibración guardada desde el modo calibración de
+            software_calibracion_movil, sus límites sustituyen a los de este menú.
+
     config SERVO_STAGGER_AXES
         bool "Mover los ejes de uno en uno (primero azimut, luego elevación)"
         default y

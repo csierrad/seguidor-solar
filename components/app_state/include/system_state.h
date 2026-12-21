@@ -49,7 +49,7 @@ typedef struct {
     int   err_el_mv;            /* (SI + SD) - (II + ID) */
 
     /* Parámetros ajustables desde ThingsBoard */
-    int deadband_mv;
+    int margin_pct;             /* Margen de parada del seguimiento (% de la luz media) */
     int max_step_deg;
 } system_state_t;
 
@@ -73,7 +73,8 @@ void system_state_set_tracker_errors(int err_az_mv, int err_el_mv);
 void system_state_set_mode(tracker_mode_t mode);
 tracker_mode_t system_state_get_mode(void);
 
-void system_state_set_tracker_params(int deadband_mv, int max_step_deg);
+/** margin_pct: 1-50 (otro valor se ignora). max_step_deg >= 1 (otro valor se ignora). */
+void system_state_set_tracker_params(int margin_pct, int max_step_deg);
 
 /** "auto", "manual" o "parked". */
 const char *tracker_mode_to_str(tracker_mode_t mode);

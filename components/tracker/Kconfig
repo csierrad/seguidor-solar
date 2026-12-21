@@ -4,11 +4,17 @@ menu "Seguidor solar - Seguimiento"
         int "Periodo del lazo de seguimiento (ms)"
         default 250
 
-    config TRACKER_DEADBAND_MV
-        int "Zona muerta (diferencia entre lados, mV)"
-        default 80
+    config TRACKER_MARGIN_PCT
+        int "Margen de parada (diferencia entre lados, % de la luz media)"
+        range 1 50
+        default 10
         help
-            Valor inicial; se puede cambiar con el atributo compartido "zona_muerta".
+            Un eje empieza a corregir cuando la diferencia entre sus dos lados
+            supera este porcentaje de la luz media de un lado, y se para cuando
+            baja de la mitad (histéresis). Con 10: corrige por encima del 10 %
+            y se para por debajo del 5 %. Al ser relativo funciona igual con
+            sol fuerte que con nubes.
+            Valor inicial; se puede cambiar con el atributo compartido "margen_pct".
 
     config TRACKER_MAX_STEP_DEG
         int "Paso máximo por ciclo (grados)"

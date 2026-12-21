@@ -33,7 +33,7 @@ esp_err_t system_state_init(void)
     s_state.mode         = TRACKER_MODE_AUTO;
     s_state.az_deg       = CONFIG_TRACKER_PARK_AZ_DEG;
     s_state.el_deg       = CONFIG_TRACKER_PARK_EL_DEG;
-    s_state.deadband_mv  = CONFIG_TRACKER_DEADBAND_MV;
+    s_state.margin_pct   = CONFIG_TRACKER_MARGIN_PCT;
     s_state.max_step_deg = CONFIG_TRACKER_MAX_STEP_DEG;
     return ESP_OK;
 }
@@ -113,14 +113,14 @@ tracker_mode_t system_state_get_mode(void)
     return mode;
 }
 
-void system_state_set_tracker_params(int deadband_mv, int max_step_deg)
+void system_state_set_tracker_params(int margin_pct, int max_step_deg)
 {
     if (s_mutex == NULL) {
         return;
     }
     LOCK();
-    if (deadband_mv >= 0) {
-        s_state.deadband_mv = deadband_mv;
+    if (margin_pct >= 1 && margin_pct <= 50) {
+        s_state.margin_pct = margin_pct;
     }
     if (max_step_deg >= 1) {
         s_state.max_step_deg = max_step_deg;
