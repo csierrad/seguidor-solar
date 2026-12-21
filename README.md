@@ -1,4 +1,4 @@
-# Seguidor Solar (Nombre provisional)
+# Seguidor Solar
 **Sistemas Basados en Computador (SBC) · Grado en Ingeniería de Computadores**  
 ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 ## 1. Grupo: SBC26T08
@@ -93,38 +93,47 @@ El circuito combina seis entradas analógicas (cuatro LDR y dos paneles solares 
 
 ## 7. Casos de uso y vídeos demostrativos
 [link del video en sharepoint]
+## 7. Casos de uso y vídeos demostrativos
+
+**🎬 Vídeo general del proyecto en SharePoint:** `[PENDIENTE: URL del vídeo]`
+
 | ID | Caso de uso | Acción del usuario o evento | Resultado esperado | Vídeo (MM:SS) | Evidencia visual |
-|----|-------------|-----------------------------|--------------------|---------------|------------------|
-| 1  |             |                             |                    |               |                  |
-| 1  |             |                             |                    |               |                  |
-| 1  |             |                             |                    |               |                  |
-| 11 |             |                             |                    |               |                  |
-| 1  |             |                             |                    |               |                  |
-| 1  |             |                             |                    |               |                  |
-| 1  |             |                             |                    |               |                  |
-| 11 |             |                             |                    |               |                  |
-## 8. EVIDENCIAS sobre implementación de los retos de la asignatura
-| Funcionalidad | ¿Implementado? | Descripción / evidencia |
-|---------------|----------------|-------------------------|
-| 1             |                |                         |
-| 1             |                |                         |
-| 1             |                |                         |
-| 1             |                |                         |
-| 1             |                |                         |
-| 1             |                |                         |
-| 1             |                |                         |
-| 1             |                |                         |
+| --- | --- | --- | --- | :---: | --- |
+| CU-01 | Configurar el Wi-Fi | Conectarse a la red `ESP32_Config` y abrir 192.168.4.1 | Se guardan las credenciales en SPIFFS y el dispositivo se conecta a la red | `[PENDIENTE]` | `[PENDIENTE]` |
+| CU-02 | Seguir la luz | El sol (o una linterna) se desplaza | El panel corrige un eje cada vez hasta quedar dentro del margen | `[PENDIENTE]` | `[PENDIENTE]` |
+| CU-03 | Comparar paneles | El dispositivo envía telemetría | El panel de ThingsBoard muestra tensión, potencia y ganancia de los dos paneles | `[PENDIENTE]` | `[PENDIENTE]` |
+| CU-04 | Controlar el panel a mano | Cambiar el modo o los ángulos desde ThingsBoard (`setMode`, `setAz`, `setEl`, `step`) | El panel pasa a MANUAL y va a la posición pedida | `[PENDIENTE]` | `[PENDIENTE]` |
+| CU-05 | Ajustar el seguimiento | Cambiar `margen_pct`, `paso_max` o `periodo_envio_s` en ThingsBoard | El dispositivo aplica el nuevo valor sin reiniciar | `[PENDIENTE]` | `[PENDIENTE]` |
+| CU-06 | Aparcar de noche | La luz media baja de 200 mV durante 5 min | El panel aparca y vuelve a AUTO al haber luz durante 60 s | `[PENDIENTE]` | `[PENDIENTE]` |
+| CU-07 | Actualizar el firmware | Asignar un nuevo paquete de firmware en ThingsBoard o enviar `checkFirmware` | El dispositivo descarga la imagen, reinicia y la valida | `[PENDIENTE]` | `[PENDIENTE]` |
+
+| Funcionalidad                                              | ¿Implementado? | Descripción / evidencia                                                                                   |
+| ---------------------------------------------------------- | :------------: | --------------------------------------------------------------------------------------------------------- |
+| Sensores                                                   |       Sí       | 4 LDR y medida de tensión de 2 paneles por ADC1 calibrado en mV (CU-02, CU-03)                            |
+| Actuadores                                                 |       Sí       | 2 servos SG90 en azimut y elevación (CU-02, CU-04)                                                        |
+| Plataforma IoT                                             |       Sí       | ThingsBoard por MQTT: telemetría, atributos compartidos y RPC (CU-03, CU-04, CU-05)                       |
+| ↳ Paneles de monitorización de datos                       |       Sí       | Panel con LDR, ángulos, tensión, potencia y ganancia, y controles de modo y ángulo (CU-03, CU-04)         |
+| ↳ Alarmas y reglas                                         |       No       | No implementado                                                                                           |
+| Punto de acceso para configurar Wi-Fi y/u otros parámetros |       Sí       | Red `ESP32_Config` con portal web para SSID y contraseña, guardados en SPIFFS (CU-01)                     |
+| Telegram unidireccional                                    |       Si       | Envío de parámetros periodicamente a un bot de telegram                                                   |
+| Telegram bidireccional                                     |       No       | No implementado                                                                                           |
+| Bluetooth                                                  |      No*       | No se usa                                                                                                 |
+| Actualización remota de firmware (OTA)                     |       Sí       | Desde ThingsBoard, con comprobación diaria, por cambio de atributo y por RPC, y con rollback (CU-07)      |
+| Estrategias de ahorro de consumo                           |       Sí       | DFS y light sleep automático, Wi-Fi en modem sleep entre envíos y corte del pulso de los servos en reposo |
+
 ### 8.0. Trazabilidad de los retos en el código fuente
-| Funcionalidad | Implementación documentada | Evidencia |
-|---------------|----------------------------|-----------|
-| 1             |                            |           |
-| 1             |                            |           |
-| 1             |                            |           |
-| 1             |                            |           |
-| 1             |                            |           |
-| 1             |                            |           |
-| 1             |                            |           |
-| 1             |                            |           |
+
+| Funcionalidad    | Implementación documentada                                                                                                                                                                                                                                                     | Evidencia           |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
+| Sensores         | [sensors.c](components/sensors/sensors.c), [Kconfig](components/sensors/Kconfig)                                                                                                                                                                                               | CU-02, CU-03        |
+| Actuadores       | [servo.c](components/actuators/servo.c), [Kconfig](components/actuators/Kconfig)                                                                                                                                                                                               | CU-02, CU-04        |
+| Seguimiento      | [tracker.c](components/tracker/tracker.c), [Kconfig](components/tracker/Kconfig)                                                                                                                                                                                               | CU-02, CU-06        |
+| IoT              | [thingsboard_client.c](components/cloud/thingsboard_client.c), [system_state.c](components/app_state/system_state.c)                                                                                                                                                           | CU-03, CU-04, CU-05 |
+| Paneles y reglas | Configuración externa de ThingsBoard `[PENDIENTE: exportar el JSON del panel]`                                                                                                                                                                                                 | CU-03               |
+| Access Point     | [wifi_softap_conection.c](components/connectivity/wifi_softap_conection.c), [web_server.c](components/connectivity/web_server.c), [wifi_config_storage.c](components/connectivity/wifi_config_storage.c), [wifi_sta_conection.c](components/connectivity/wifi_sta_conection.c) | CU-01               |
+| OTA              | [ota_manager.c](components/cloud/ota_manager.c), [sntp_service.c](components/cloud/sntp_service.c), [partitions.csv](partitions.csv)                                                                                                                                           | CU-07               |
+| Bajo consumo     | [main.c](main/main.c), [thingsboard_client.c](components/cloud/thingsboard_client.c), [servo.c](components/actuators/servo.c)                                                                                                                                                  | —     
+
 ### 8.1. Punto de acceso y configuración
 [TODO: poner captura]
 ### 8.2. Plataforma IoT: paneles y reglas
