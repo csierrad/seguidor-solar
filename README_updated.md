@@ -161,16 +161,41 @@ Si la versión asignada en ThingsBoard es distinta de la actual, se lanza una ta
 El ESP32-S3 usa la gestión de energía de ESP-IDF con escalado dinámico de frecuencia (160 MHz en procesamiento y 40 MHz en reposo) y light sleep automático cuando todas las tareas están en espera (*tickless idle*). El Wi-Fi permanece en modo de ahorro máximo (*modem sleep*) entre envíos de telemetría y solo se activa por completo para publicar o durante una OTA. Además, cuando un servo lleva 0,8 s quieto se corta su pulso PWM, lo que reduce el consumo, evita el zumbido del SG90 y permite que el procesador entre en light sleep. Los ejes se mueven de uno en uno para no sumar los picos de corriente de los dos servos.
 
 ## 9. Limitaciones y aspectos de mejora
+
+### 9.1. Resultados de las pruebas
+
+Para ver si el seguidor compensa, pusimos los dos paneles al sol e hicimos dos tandas de 4 pruebas de 10 minutos cada una, y comparamos la potencia media de cada panel:
+
+1. **Sin seguimiento:** los dos paneles quietos, juntos y con la misma orientación. Así vemos cuánto se diferencian entre ellos aunque reciban la misma luz.
+2. **Con seguimiento:** el panel móvil montado en el seguidor y el fijo quieto al lado.
+
+| Sin seguimiento | Con seguimiento |
+| :---: | :---: |
+| ![Prueba sin seguimiento](imagenes_presentacion_memoria/lectura_sin_sistema.jpg) | ![Prueba con seguimiento](imagenes_presentacion_memoria/lectura_con_sistema.jpg) |
+
+| Prueba | Potencia media fijo | Potencia media móvil | Diferencia |
+| --- | ---: | ---: | ---: |
+| Sin seguimiento (4 × 10 min) | 16,5 mW | 17,9 mW | +8 % |
+| Con seguimiento (4 × 10 min) | 10,4 mW | 11,9 mW | +14 % |
+
+Con los dos paneles quietos, el móvil ya daba un 8 % más que el fijo, porque los paneles no son idénticos. Descontando esa diferencia, **el seguidor consigue de media un 6 % más de potencia que el panel fijo**. Las pruebas con seguimiento se hicieron otro día, bastante nublado y con menos sol que el de las pruebas sin seguimiento; por eso las potencias son más bajas en las dos columnas.
+
+Hay que tomarlo como una primera aproximación: el resultado cambió bastante de una prueba a otra (entre un 1 % menos y un 12 % más) porque hubo nubes y la luz cambiaba mucho, y se midió con el panel casi en vacío (ver la tabla siguiente).
+
+### 9.2. Limitaciones y mejoras
+
 | Limitación/mejora | Impacto | Mejora propuesta |
 |-------------------|---------|------------------|
-| 1                 |         |                  |
-| 1                 |         |                  |
-| 1                 |         |                  |
-| 1                 |         |                  |
-| 1                 |         |                  |
-| 1                 |         |                  |
-| 1                 |         |                  |
-| 1                 |         |                  |
+| Funciones de ampliación del anteproyecto no realizadas (sensores de lluvia, de obstáculos y de temperatura y humedad, zumbador y LED RGB) | Sin protección ni avisos frente a la intemperie (lluvia, objetos que tapen el panel, cambios de clima) y sin indicación local de alertas ni del modo: todo se ve solo de forma remota, en ThingsBoard | Añadir los sensores y actuadores previstos: aparcar el panel y avisar al detectar lluvia, un zumbador para las alertas y un LED RGB que indique el modo (automático, manual o aparcado) |
+| Estructura de cartón y montaje sobre protoboard | Poca resistencia mecánica y a la humedad, y poco robusto para exteriores | Rehacer la estructura con un material más resistente (plástico, madera tratada o metal), con placa soldada y caja estanca |
+| La página de configuración Wi-Fi no es un archivo HTML propio: está incrustada como texto en el código C | Para cambiar su diseño o su contenido hay que modificar el código y volver a compilar y flashear. Además, solo permite introducir el SSID y la contraseña | Pasar la página a archivos HTML en la partición SPIFFS, que ya existe, y servirlos desde el servidor web. Así se podría editar sin recompilar y ampliar con más ajustes |
+| Comunicaciones sin cifrar (MQTT y OTA por HTTP, punto de acceso abierto) | Credenciales y firmware expuestos en la red | Usar MQTTS y HTTPS, y proteger el punto de acceso con contraseña |
+| Servos SG90 de poco par y engranajes de plástico | Con el pulso cortado en reposo, el peso del panel puede bajar la elevación | Servos de más par o con reductora, o mantener el pulso en el eje de elevación |
+| LDR sin emparejar | Las diferencias entre LDR desplazan el punto de equilibrio | Calibrar cada LDR o compensar su desviación por software |
+| Zona muerta fija (80 mV por defecto, ajustable desde ThingsBoard) | Una zona muerta pequeña puede hacer oscilar el panel y una grande deja error de seguimiento | Ajustarla con datos reales o hacerla adaptativa |
+| Potencia medida con una carga fija de 100 Ω | No refleja la potencia máxima que daría cada panel | Medir la corriente con un sensor dedicado o variar la carga |
+| Pocas pruebas y con nubes (8 medidas de 10 min en dos días) | La ganancia varía mucho entre pruebas, de −1 % a +12 % | Medir más días y a distintas horas, con sol despejado |
+
 ## 10. Coste y dedicación reales
 
 ### 10.1. Coste en materiales
@@ -211,7 +236,3 @@ El ESP32-S3 usa la gestión de energía de ESP-IDF con escalado dinámico de fre
 | ThingsBoard | No consta | Plataforma en la nube; el servidor por defecto es `eu.thingsboard.cloud` | `components/cloud/Kconfig` |
 | FreeRTOS | Incluido en ESP-IDF; su versión propia no consta | Tareas y mutex del firmware | Código |
 | Compilador (toolchain) e `idf.py` | No consta | — | — |
-
-## 12. IDE utilizado
-
-
