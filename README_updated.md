@@ -14,14 +14,22 @@ Desarrollar un seguidor solar económico que oriente automáticamente un panel s
 ## 3. Prototipo final
 <img width="1536" height="2048" alt="image" src="https://github.com/user-attachments/assets/14e12a5e-36c2-4ec9-b390-0f85d0ac9216" />
 ## 4. Lista de componentes (Bill of Materials, BOM)
+
 El circuito combina seis entradas analógicas (cuatro LDR y dos paneles solares con divisor de tensión) y dos servos, alimentados a 3,3 V las LDR y a 5 V los servos según el dibujo. Todos los elementos comparten GND, y cada servo tiene su propia línea de señal (GPIO 15 y GPIO 16).
+
 ## 5. Arquitectura del sistema (SysML)
+
 ### 5.1. Diagrama de definición de bloques (BDD)
+
 ### 5.2. Diagrama de bloques internos (IBD)
+
 ### 5.3. Arquitectura lógica del firmware
+
 Poner una pequeña descripción que resuma el diagrama
 ### 5.4. Parámetros técnicos del firmware
+
 ## 6. Diseño electrónico y conexiones
+
 ### 6.1. Circuito esquemático
 
 <img width="7852" height="6323" alt="image" src="https://github.com/user-attachments/assets/2c55a917-0433-4abe-bcf4-005a65db597c" />
