@@ -13,20 +13,8 @@ ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 Desarrollar un seguidor solar económico que oriente automáticamente un panel solar hacia el sol y permita cuantificar la ganancia obtenida frente a un panel fijo. El dispositivo, puede vigilarse y controlarse a distancia desde internet, avisando a un dispositivo móvil si ocurre un problema.
 ## 3. Prototipo final
 <img width="1536" height="2048" alt="image" src="https://github.com/user-attachments/assets/14e12a5e-36c2-4ec9-b390-0f85d0ac9216" />
-
 ## 4. Lista de componentes (Bill of Materials, BOM)
-| Componente/modelo | Fabricante | Ref. fabricante | Cantidad | Función | Proveedor |
-|-------------------|------------|-----------------|----------|---------|-----------|
-| ESP32-S3 (placa de desarrollo, modelo concreto no consta) | Seeit |   
-ESP32-C6-DEV30P | 1 | Microcontrolador: lee sensores, controla los servos, Wi-Fi y comunicación con ThingsBoard | [RS 870-190](https://es.rs-online.com/web/p/kits-de-desarrollo-de-microcontroladores/0870190) |
-| Fotorresistencia (LDR) | No consta | No consta | 4 | Detectar la dirección de la luz (superior izquierda, superior derecha, inferior izquierda e inferior derecha) | No consta |
-| Panel solar | No consta | No consta | 2 | Uno móvil (con seguimiento) y otro fijo, para comparar la ganancia | No consta |
-| Servomotor SG90 | No consta | No consta | 2 | Mover el panel móvil: uno para el azimut y otro para la elevación | No consta |
-| Resistencia 10 kΩ | No consta | No consta | 6 | 4 como resistencia inferior del divisor de cada LDR y 2 como resistencia inferior del divisor de cada panel | No consta |
-| Resistencia 33 kΩ | No consta | No consta | 2 | Resistencia superior del divisor de tensión de cada panel | No consta |
-| Resistencia 100 Ω | No consta | No consta | 2 | Carga de cada panel, para calcular la potencia (P = V²/R) | No consta |
-| Condensador 470–1000 µF | No consta | No consta | 1 | Estabilizar la alimentación de los servos | No consta |
-| Fuente de alimentación de 5 V (≥ 2 A) | No consta | No consta | 1 | Alimentar los servos, con GND común con el ESP32 | No consta |
+El circuito combina seis entradas analógicas (cuatro LDR y dos paneles solares con divisor de tensión) y dos servos, alimentados a 3,3 V las LDR y a 5 V los servos según el dibujo. Todos los elementos comparten GND, y cada servo tiene su propia línea de señal (GPIO 15 y GPIO 16).
 ## 5. Arquitectura del sistema (SysML)
 ### 5.1. Diagrama de definición de bloques (BDD)
 ### 5.2. Diagrama de bloques internos (IBD)
@@ -35,9 +23,23 @@ Poner una pequeña descripción que resuma el diagrama
 ### 5.4. Parámetros técnicos del firmware
 ## 6. Diseño electrónico y conexiones
 ### 6.1. Circuito esquemático
-Usar Cirkit Designer IDE para hacer el diagrama y explicarlo
 <img width="7852" height="6323" alt="image" src="https://github.com/user-attachments/assets/2c55a917-0433-4abe-bcf4-005a65db597c" />
+**Herramienta:** Cirkit Designer IDE
+El circuito combina seis entradas analógicas (cuatro LDR y dos paneles solares con divisor de tensión) y dos servos, alimentados a 3,3 V las LDR y a 5 V los servos según el dibujo. Todos los elementos comparten GND, y cada servo tiene su propia línea de señal (GPIO 15 y GPIO 16).
 ### 6.2. Pinout de conexiones
+| Pin ESP32 | Componente(s) | Pin periférico | Señal / función |
+|-----------|---------------|----------------|-----------------|
+| GPIO1 | LDR superior izquierda (SI) | Salida del divisor (LDR + 10 kΩ a GND) | Entrada analógica (ADC1 canal 0): luz arriba a la izquierda |
+| GPIO2 | LDR superior derecha (SD) | Salida del divisor (LDR + 10 kΩ a GND) | Entrada analógica (ADC1 canal 1): luz arriba a la derecha |
+| GPIO4 | LDR inferior izquierda (II) | Salida del divisor (LDR + 10 kΩ a GND) | Entrada analógica (ADC1 canal 3): luz abajo a la izquierda |
+| GPIO5 | LDR inferior derecha (ID) | Salida del divisor (LDR + 10 kΩ a GND) | Entrada analógica (ADC1 canal 4): luz abajo a la derecha |
+| GPIO6 | Panel solar móvil | Salida del divisor (33 kΩ / 10 kΩ) | Entrada analógica (ADC1 canal 5): tensión del panel móvil |
+| GPIO7 | Panel solar fijo | Salida del divisor (33 kΩ / 10 kΩ) | Entrada analógica (ADC1 canal 6): tensión del panel fijo |
+| GPIO15 | Servo de azimut | Señal | PWM a 50 Hz: giro izquierda/derecha |
+| GPIO16 | Servo de elevación | Señal | PWM a 50 Hz: inclinación arriba/abajo |
+| 3V3 | Las 4 LDR | Terminal de alimentación de la LDR | Alimentación a 3,3 V |
+| 5V | Servos de azimut y elevación | V+ (alimentación) | Alimentación a 5 V desde el pin 5V de la placa, según el esquema |
+| GND | Todos: LDR (vía 10 kΩ), paneles, cargas de 100 Ω, resistencias de 10 kΩ y servos | GND | Masa común |
 ## 7. Casos de uso y vídeos demostrativos
 [link del video en sharepoint]
 | ID | Caso de uso | Acción del usuario o evento | Resultado esperado | Vídeo (MM:SS) | Evidencia visual |
