@@ -204,6 +204,7 @@ Hay que tomarlo como una primera aproximación: el resultado cambió bastante de
 | Zona muerta fija (80 mV por defecto, ajustable desde ThingsBoard) | Una zona muerta pequeña puede hacer oscilar el panel y una grande deja error de seguimiento | Ajustarla con datos reales o hacerla adaptativa |
 | Potencia medida con una carga fija de 100 Ω | No refleja la potencia máxima que daría cada panel | Medir la corriente con un sensor dedicado o variar la carga |
 | Pocas pruebas y con nubes (8 medidas de 10 min en dos días) | La ganancia varía mucho entre pruebas, de −1 % a +12 % | Medir más días y a distintas horas, con sol despejado |
+| Sin alarmas ni avisos por Telegram | Nadie recibe avisos automáticos de lo que ocurre en el sistema: hay que mirar el panel de ThingsBoard para enterarse | Crear alarmas en ThingsBoard que envíen avisos a un bot de Telegram y, más adelante, permitir controlar el seguidor desde el propio bot |
 
 ## 10. Coste y dedicación reales
 
