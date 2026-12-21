@@ -7,23 +7,26 @@ ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 |--|--|
 | 1 | David Coca Rodríguez|
 | 2 | Celia Cogolludo García |
-| 3 | Carlos Sierra Doncel (Jefe de grupo) |
-| 4 | Guillermo Gómez Ortega |
+| 3 | Guillermo Gómez Ortega |
+| 4 | Carlos Sierra Doncel (Jefe de grupo) |
 ## 2. Objetivo del proyecto
 Desarrollar un seguidor solar económico que oriente automáticamente un panel solar hacia el sol y permita cuantificar la ganancia obtenida frente a un panel fijo. El dispositivo, puede vigilarse y controlarse a distancia desde internet, avisando a un dispositivo móvil si ocurre un problema.
 ## 3. Prototipo final
-[TODO: Poner foto]
+<img width="1536" height="2048" alt="image" src="https://github.com/user-attachments/assets/14e12a5e-36c2-4ec9-b390-0f85d0ac9216" />
+
 ## 4. Lista de componentes (Bill of Materials, BOM)
 | Componente/modelo | Fabricante | Ref. fabricante | Cantidad | Función | Proveedor |
 |-------------------|------------|-----------------|----------|---------|-----------|
-| 1                 |            |                 |          |         |           |
-| 1                 |            |                 |          |         |           |
-| 1                 |            |                 |          |         |           |
-| 11                |            |                 |          |         |           |
-| 1                 |            |                 |          |         |           |
-| 1                 |            |                 |          |         |           |
-| 1                 |            |                 |          |         |           |
-| 11                |            |                 |          |         |           |
+| ESP32-S3 (placa de desarrollo, modelo concreto no consta) | Seeit |   
+ESP32-C6-DEV30P | 1 | Microcontrolador: lee sensores, controla los servos, Wi-Fi y comunicación con ThingsBoard | [RS 870-190](https://es.rs-online.com/web/p/kits-de-desarrollo-de-microcontroladores/0870190) |
+| Fotorresistencia (LDR) | No consta | No consta | 4 | Detectar la dirección de la luz (superior izquierda, superior derecha, inferior izquierda e inferior derecha) | No consta |
+| Panel solar | No consta | No consta | 2 | Uno móvil (con seguimiento) y otro fijo, para comparar la ganancia | No consta |
+| Servomotor SG90 | No consta | No consta | 2 | Mover el panel móvil: uno para el azimut y otro para la elevación | No consta |
+| Resistencia 10 kΩ | No consta | No consta | 6 | 4 como resistencia inferior del divisor de cada LDR y 2 como resistencia inferior del divisor de cada panel | No consta |
+| Resistencia 33 kΩ | No consta | No consta | 2 | Resistencia superior del divisor de tensión de cada panel | No consta |
+| Resistencia 100 Ω | No consta | No consta | 2 | Carga de cada panel, para calcular la potencia (P = V²/R) | No consta |
+| Condensador 470–1000 µF | No consta | No consta | 1 | Estabilizar la alimentación de los servos | No consta |
+| Fuente de alimentación de 5 V (≥ 2 A) | No consta | No consta | 1 | Alimentar los servos, con GND común con el ESP32 | No consta |
 ## 5. Arquitectura del sistema (SysML)
 ### 5.1. Diagrama de definición de bloques (BDD)
 ### 5.2. Diagrama de bloques internos (IBD)
