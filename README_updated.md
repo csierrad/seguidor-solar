@@ -134,7 +134,32 @@ El circuito combina seis entradas analógicas (cuatro LDR y dos paneles solares 
 
 
 ### 8.4. Actualización remota del firmware (OTA)
+
+El firmware se publica como paquete OTA en ThingsBoard y el dispositivo lo descarga por HTTP directamente a la partición OTA libre, sin conexión física.
+
+| Característica | Implementación |
+| --- | --- |
+| Plataforma de alojamiento del binario | ThingsBoard (paquetes OTA) |
+| URL o repositorio del firmware | `http://<servidor>/api/v1/<token>/firmware?title=<título>&version=<versión>` |
+| Protocolo de descarga | HTTP |
+| Actualización automática periódica | Sí |
+| Frecuencia u horario de comprobación | Todos los días a las 03:00 (hora local sincronizada por SNTP) |
+| Actualización automática por evento | Sí: al asignar un paquete nuevo en ThingsBoard (cambio de `fw_title`/`fw_version`) y en cada conexión MQTT |
+| Actualización manual por el usuario | Sí |
+| Mecanismo de activación manual | ThingsBoard, RPC `checkFirmware` |
+| Control de versiones | Se compara `fw_version` con la versión compilada (`CONFIG_FIRMWARE_VERSION`) y se informa del progreso en `fw_state` |
+
+**Política de actualización:**
+
+Si la versión asignada en ThingsBoard es distinta de la actual, se lanza una tarea que descarga la imagen por bloques de 4 KB, la escribe en la otra partición OTA y reinicia. Durante la descarga el Wi-Fi sale del modo de ahorro, se bloquea la bajada de frecuencia, se pausa el envío de telemetría y el seguidor deja de mover el panel. La nueva imagen arranca en estado pendiente de verificación y solo se valida cuando conecta con ThingsBoard; si no llega a conectar, el bootloader vuelve a la versión anterior (rollback).
+
+- [Implementación de la actualización OTA](components/cloud/ota_manager.c)
+- Vídeo demostrativo de actualización OTA: `[PENDIENTE: URL]` — `[PENDIENTE: MM:SS]`
+
 ### 8.5. Política de ahorro energéticos
+
+El ESP32-S3 usa la gestión de energía de ESP-IDF con escalado dinámico de frecuencia (160 MHz en procesamiento y 40 MHz en reposo) y light sleep automático cuando todas las tareas están en espera (*tickless idle*). El Wi-Fi permanece en modo de ahorro máximo (*modem sleep*) entre envíos de telemetría y solo se activa por completo para publicar o durante una OTA. Además, cuando un servo lleva 0,8 s quieto se corta su pulso PWM, lo que reduce el consumo, evita el zumbido del SG90 y permite que el procesador entre en light sleep. Los ejes se mueven de uno en uno para no sumar los picos de corriente de los dos servos.
+
 ## 9. Limitaciones y aspectos de mejora
 | Limitación/mejora | Impacto | Mejora propuesta |
 |-------------------|---------|------------------|
@@ -147,7 +172,38 @@ El circuito combina seis entradas analógicas (cuatro LDR y dos paneles solares 
 | 1                 |         |                  |
 | 1                 |         |                  |
 ## 10. Coste y dedicación reales
+
 ### 10.1. Coste en materiales
+
+
+
 ### 10.2. Horas de trabajo reales (horas-persona)
+
+| Actividad | David | Celia | Carlos | Guillermo | Total (h) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Selección de hardware | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` |
+| Montaje mecánico y electrónico | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` |
+| Sensores y servos | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` |
+| Algoritmo de seguimiento | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` |
+| ThingsBoard, Wi-Fi y OTA | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` |
+| Pruebas, documentación y presentación | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` |
+| **Total** | | | | | **`[PENDIENTE]`** |
+
+
 ## 11. Versiones de software y librería utilizadas
+
+| Software / librería | Versión | Uso en el proyecto | Dónde consta |
+|---------------------|---------|--------------------|--------------|
+| ESP-IDF | 6.1.1 | Framework y SDK del ESP32-S3: FreeRTOS, Wi-Fi, ADC, LEDC (PWM), SPIFFS, NVS, servidor y cliente HTTP, OTA y gestión de energía | `dependencies.lock` y README de la carpeta |
+| Chip objetivo | esp32s3 | Placa para la que se compila el firmware | `sdkconfig.defaults` y `dependencies.lock` |
+| espressif/mqtt | 1.1.0 | Cliente MQTT para hablar con ThingsBoard | `dependencies.lock`; se usa en `thingsboard_client.c` |
+| espressif/cjson | 1.7.19~2 | Creación y lectura de JSON (telemetría, atributos y RPC) | `dependencies.lock`; se usa en `thingsboard_client.c` |
+| nopnop2002/ssd1306 | commit `fbf73ef` (GitHub) | Librería de la pantalla OLED. Está declarada, pero ningún archivo de código la usa | `main/idf_component.yml` y `dependencies.lock` |
+| CMake | No consta (mínima exigida: 3.22) | Sistema de compilación del proyecto | `CMakeLists.txt` |
+| ThingsBoard | No consta | Plataforma en la nube; el servidor por defecto es `eu.thingsboard.cloud` | `components/cloud/Kconfig` |
+| FreeRTOS | Incluido en ESP-IDF; su versión propia no consta | Tareas y mutex del firmware | Código |
+| Compilador (toolchain) e `idf.py` | No consta | — | — |
+
 ## 12. IDE utilizado
+
+
