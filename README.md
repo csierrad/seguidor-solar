@@ -10,7 +10,7 @@ ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 | 3 | Guillermo Gómez Ortega |
 | 4 | Carlos Sierra Doncel (Jefe de grupo) |
 ## 2. Objetivo del proyecto
-Desarrollar un seguidor solar económico que oriente automáticamente un panel solar hacia el sol y permita cuantificar la ganancia obtenida frente a un panel fijo. El dispositivo, puede vigilarse y controlarse a distancia desde internet, avisando a un dispositivo móvil si ocurre un problema.
+Desarrollar un seguidor solar económico que oriente automáticamente un panel solar hacia el sol y permita cuantificar la ganancia obtenida frente a un panel idéntico fijo. Un ESP32-S3 lee cuatro fotorresistencias (LDR) colocadas en cruz y separadas por paredes que hacen sombra, y mueve el panel rotándolo y elevándolo con dos servos SG90. Al mismo tiempo mide la tensión y la potencia de los dos paneles y calcula la ganancia del panel móvil respecto al fijo. Todos los datos se envían por Wi-Fi a ThingsBoard, desde donde también se puede cambiar el modo de funcionamiento, mover el panel a mano, ajustar los parámetros del seguimiento y actualizar el firmware de forma remota (OTA).
 ## 3. Prototipo final
 <img width="1536" height="2048" alt="image" src="https://github.com/user-attachments/assets/14e12a5e-36c2-4ec9-b390-0f85d0ac9216" />
 
@@ -46,7 +46,31 @@ Interfaces y flujos del sistema: sensores (LDR y paneles solares) y servos conec
 <img width="1310" height="584" alt="fdgdffd" src="https://github.com/user-attachments/assets/1d72aacf-c073-41f0-8b0b-cbf49d6570e4" />
 
 
-Vista lógica del firmware: main.c arranca el sistema y reparte el trabajo entre conectividad, seguimiento solar y nube. Los sensores dejan sus medidas en un estado compartido protegido con mutex, y el tracker las lee de ahí para mover los servos.
+VEl firmware es un proyecto ESP-IDF dividido en componentes, cada uno con su propia tarea de FreeRTOS:
+
+| Componente     | Función                                                                                                                                                                  |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `connectivity` | Wi-Fi en modo estación; si no hay credenciales o no conecta, punto de acceso `ESP32_Config` con portal web en 192.168.4.1.                                               |
+| `sensors`      | Lee las 4 LDR y los 2 paneles cada 100 ms y suaviza las lecturas para quitar el ruido. Con eso calcula la tensión y la potencia de cada panel y la ganancia del seguidor |
+| `actuators`    | Mueve los dos servos (giro y elevación) despacio y sin pasarse de sus límites, un eje cada vez. Cuando están quietos los deja en reposo.                                 |
+| `tracker`      | Cada 250 ms decide si tiene que mover el panel. Funciona en automático, en manual o aparcado, y por la noche se aparca solo.                                             |
+| `cloud`        | Cliente MQTT de ThingsBoard (telemetría, atributos y RPC), OTA y SNTP                                                                                                    |
+| `app_state`    | Estado compartido entre tareas (lecturas, ángulos, modo, parámetros) protegido con mutex                                                                                 |
+
+**Algoritmo de seguimiento.** Las 4 LDR están separadas por unas paredes de cartón que hacen sombra, así que si el sol no está de frente unas reciben más luz que otras. Para saber hacia dónde mover el panel comparamos:
+
+- **Rotación:** la luz de las dos LDR de la izquierda con la de las dos de la derecha.
+- **Elevación:** la luz de las dos LDR de arriba con la de las dos de abajo.
+
+Si la diferencia entre los dos lados es mayor que un margen (un 10 % por defecto, que se puede cambiar desde ThingsBoard), el panel gira un poco hacia el lado con más luz. Cuanto mayor es la diferencia, más grande es el paso, hasta un máximo de 3°. Para que no dé tirones, solo movemos un eje cada vez: el que esté más descentrado. Después de cada movimiento esperamos un poco a que se estabilicen las lecturas antes de volver a comparar. Cuando los dos lados reciben más o menos la misma luz, el panel se queda quieto. Como el margen es un porcentaje, funciona igual con mucho sol que con nubes.
+
+**Modos.** El seguidor tiene tres modos:
+
+- **Automático:** sigue la luz. Si durante 5 minutos casi no hay luz (por ejemplo, de noche), se va a la posición de aparcado y vuelve a seguir el sol cuando hay luz otra vez.
+- **Manual:** el panel solo se mueve cuando lo pedimos desde ThingsBoard.
+- **Aparcado:** el panel vuelve a su posición inicial.
+
+Mientras se está actualizando el firmware, el panel no se mueve.
 
 ### 5.4. Parámetros técnicos del firmware
 
