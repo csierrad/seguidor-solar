@@ -31,13 +31,20 @@ El circuito combina seis entradas analógicas (cuatro LDR y dos paneles solares 
 
 ### 5.1. Diagrama de definición de bloques (BDD)
 
+<img width="1273" height="673" alt="nsdckjcsdknjdcs" src="https://github.com/user-attachments/assets/31ebceae-91dd-4923-8732-b987c49844fe" />
+
+
 ### 5.2. Diagrama de bloques internos (IBD)
+
+<img width="1297" height="579" alt="hudsfkjlnsdhkjlfcds" src="https://github.com/user-attachments/assets/9f432b75-9299-41da-aec9-2b21c21d455c" />
 
 ### 5.3. Arquitectura lógica del firmware
 
-Poner una pequeña descripción que resuma el diagrama
+
 
 ### 5.4. Parámetros técnicos del firmware
+
+
 
 ## 6. Diseño electrónico y conexiones
 
@@ -46,6 +53,7 @@ Poner una pequeña descripción que resuma el diagrama
 <img width="7852" height="6323" alt="image" src="https://github.com/user-attachments/assets/2c55a917-0433-4abe-bcf4-005a65db597c" />
 
 **Herramienta:** Cirkit Designer IDE
+
 El circuito combina seis entradas analógicas (cuatro LDR y dos paneles solares con divisor de tensión) y dos servos, alimentados a 3,3 V las LDR y a 5 V los servos según el dibujo. Todos los elementos comparten GND, y cada servo tiene su propia línea de señal (GPIO 15 y GPIO 16).
 ### 6.2. Pinout de conexiones
 | Pin ESP32 | Componente(s) | Pin periférico | Señal / función |
