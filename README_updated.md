@@ -23,7 +23,9 @@ Poner una pequeña descripción que resuma el diagrama
 ### 5.4. Parámetros técnicos del firmware
 ## 6. Diseño electrónico y conexiones
 ### 6.1. Circuito esquemático
+
 <img width="7852" height="6323" alt="image" src="https://github.com/user-attachments/assets/2c55a917-0433-4abe-bcf4-005a65db597c" />
+
 **Herramienta:** Cirkit Designer IDE
 El circuito combina seis entradas analógicas (cuatro LDR y dos paneles solares con divisor de tensión) y dos servos, alimentados a 3,3 V las LDR y a 5 V los servos según el dibujo. Todos los elementos comparten GND, y cada servo tiene su propia línea de señal (GPIO 15 y GPIO 16).
 ### 6.2. Pinout de conexiones
@@ -40,6 +42,7 @@ El circuito combina seis entradas analógicas (cuatro LDR y dos paneles solares 
 | 3V3 | Las 4 LDR | Terminal de alimentación de la LDR | Alimentación a 3,3 V |
 | 5V | Servos de azimut y elevación | V+ (alimentación) | Alimentación a 5 V desde el pin 5V de la placa, según el esquema |
 | GND | Todos: LDR (vía 10 kΩ), paneles, cargas de 100 Ω, resistencias de 10 kΩ y servos | GND | Masa común |
+
 ## 7. Casos de uso y vídeos demostrativos
 [link del video en sharepoint]
 | ID | Caso de uso | Acción del usuario o evento | Resultado esperado | Vídeo (MM:SS) | Evidencia visual |
