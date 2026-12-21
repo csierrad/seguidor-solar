@@ -36,7 +36,7 @@ Poner una pequeña descripción que resuma el diagrama
 ## 6. Diseño electrónico y conexiones
 ### 6.1. Circuito esquemático
 Usar Cirkit Designer IDE para hacer el diagrama y explicarlo
-[TODO: Poner foto diagrama]
+<img width="7852" height="6323" alt="image" src="https://github.com/user-attachments/assets/2c55a917-0433-4abe-bcf4-005a65db597c" />
 ### 6.2. Pinout de conexiones
 ## 7. Casos de uso y vídeos demostrativos
 [link del video en sharepoint]
