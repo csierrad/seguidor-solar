@@ -29,12 +29,6 @@ static const char *TAG = "TRACKER";
 #define EL_SIGN (1.0f)
 #endif
 
-/* Estado de la histéresis de cada eje: un eje pasa a "fuera de margen" cuando
- * su diferencia relativa supera el margen y vuelve a estar "centrado" cuando
- * baja de la mitad del margen. */
-static bool s_az_correcting = false;
-static bool s_el_correcting = false;
-
 /* Diferencia entre lados en % de la luz media de un lado.
  * total = suma de las 4 LDR; cada lado (2 LDR) tiene de media total / 2.
  * Ej.: izq 1100 mV, der 900 mV -> 200 / 1000 = 20 %. */
@@ -46,17 +40,11 @@ static float rel_error_pct(int err_mv, int total_mv)
     return 200.0f * (float)abs(err_mv) / (float)total_mv;
 }
 
-/* Actualiza la histéresis de un eje. Devuelve true si hay que corregirlo. */
-static bool axis_out_of_margin(float err_pct, int margin_pct, bool *correcting)
+/* true si la diferencia relativa del eje supera el margen (hay que corregirlo).
+ * El mismo margen sirve para empezar a mover y para parar. */
+static bool axis_out_of_margin(float err_pct, int margin_pct)
 {
-    if (*correcting) {
-        if (err_pct < (float)margin_pct / 2.0f) {
-            *correcting = false;
-        }
-    } else if (err_pct > (float)margin_pct) {
-        *correcting = true;
-    }
-    return *correcting;
+    return err_pct > (float)margin_pct;
 }
 
 /* Paso proporcional al error en mV, limitado entre MIN_STEP_DEG y max_step_deg. */
@@ -163,8 +151,6 @@ static void tracker_task(void *arg)
             } else {
                 parked_by_night = false;   /* El usuario ha cambiado de modo a mano */
             }
-            s_az_correcting = false;
-            s_el_correcting = false;
             last_move = now;
             prev_mode = mode;
         }
@@ -194,12 +180,12 @@ static void tracker_task(void *arg)
         }
 
         /* --- Corrección de un solo eje por ciclo ---
-         * 1. Cada eje decide, con su histéresis, si está fuera del margen.
+         * 1. Un eje está fuera de margen si su diferencia supera margen_pct.
          * 2. De los que están fuera, se mueve solo el de mayor diferencia
          *    relativa. Cuando el otro pase a ser mayor, se cambia de eje.
          * 3. Si los dos están dentro del margen, el panel se queda quieto. */
-        bool az_out = axis_out_of_margin(pct_az, st.margin_pct, &s_az_correcting);
-        bool el_out = axis_out_of_margin(pct_el, st.margin_pct, &s_el_correcting);
+        bool az_out = axis_out_of_margin(pct_az, st.margin_pct);
+        bool el_out = axis_out_of_margin(pct_el, st.margin_pct);
 
         float step_az = az_out ? AZ_SIGN * axis_step(err_az, st.max_step_deg) : 0.0f;
         float step_el = el_out ? EL_SIGN * axis_step(err_el, st.max_step_deg) : 0.0f;

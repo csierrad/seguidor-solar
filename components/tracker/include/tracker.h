@@ -8,7 +8,7 @@
  * el margen, se mueve SOLO el eje con mayor diferencia relativa, un paso
  * proporcional al error hacia el lado con más luz. Cuando el otro eje pasa a
  * tener más diferencia, se cambia de eje. Si los dos están dentro del margen
- * (con histéresis: se para por debajo de la mitad), el panel no se mueve.
+ * (mismo umbral para arrancar y para parar), el panel no se mueve.
  *
  * Modos (system_state):
  *   AUTO   -> sigue la luz; si es de noche durante un rato, pasa a PARKED.

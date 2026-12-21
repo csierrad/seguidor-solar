@@ -10,9 +10,10 @@ menu "Seguidor solar - Seguimiento"
         default 10
         help
             Un eje empieza a corregir cuando la diferencia entre sus dos lados
-            supera este porcentaje de la luz media de un lado, y se para cuando
-            baja de la mitad (histéresis). Con 10: corrige por encima del 10 %
-            y se para por debajo del 5 %. Al ser relativo funciona igual con
+            supera este porcentaje de la luz media de un lado, y se para en cuanto
+            vuelve a estar por debajo (mismo umbral para arrancar y parar).
+            Con 10: corrige por encima del 10 % y se para al bajar del 10 %.
+            Al ser relativo funciona igual con
             sol fuerte que con nubes.
             Valor inicial; se puede cambiar con el atributo compartido "margen_pct".
 
